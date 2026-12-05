@@ -19,7 +19,7 @@ Perbedaan URL berpengaruh pada konfigurasi static site generator. Project site b
 
 Ada dua pola penerbitan utama. Pola pertama adalah deploy dari branch. GitHub mengambil berkas dari root atau folder `/docs` pada branch yang dipilih. Entry file seperti `index.html`, `index.md`, atau `README.md` harus berada di tingkat teratas sumber penerbitan. Perubahan pada branch memicu workflow deployment Pages.
 
-Pola kedua memakai custom [[GitHub Actions\|GitHub Actions]] workflow. Workflow melakukan checkout, menjalankan build bila perlu, mengunggah artifact melalui `actions/upload-pages-artifact`, lalu menerbitkannya dengan `actions/deploy-pages`. Job deployment memerlukan izin `pages: write` dan `id-token: write`, serta environment yang umumnya bernama `github-pages`.
+Pola kedua memakai custom [[References/GitHub Actions\|GitHub Actions]] workflow. Workflow melakukan checkout, menjalankan build bila perlu, mengunggah artifact melalui `actions/upload-pages-artifact`, lalu menerbitkannya dengan `actions/deploy-pages`. Job deployment memerlukan izin `pages: write` dan `id-token: write`, serta environment yang umumnya bernama `github-pages`.
 
 Custom workflow lebih sesuai untuk [[References/Astro\|Astro]], [[References/Vite\|Vite]], framework dokumentasi, atau static site generator selain Jekyll. Workflow dapat menginstal dependency, menjalankan test, membangun situs, dan hanya mengunggah direktori output. Artifact akhir harus memuat entry file di root dan tidak boleh bergantung pada server runtime.
 
@@ -62,7 +62,7 @@ Layanan ini kurang tepat untuk aplikasi yang memerlukan SSR saat request, data r
 ## Lihat juga
 
 - [[GitHub\|GitHub]]
-- [[GitHub Actions\|GitHub Actions]]
+- [[References/GitHub Actions\|GitHub Actions]]
 - [[References/Git\|Git]]
 - [[References/Web Hosting\|Web Hosting]]
 - [[References/DNS\|DNS]]

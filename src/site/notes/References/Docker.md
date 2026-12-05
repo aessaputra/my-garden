@@ -12,7 +12,7 @@ Docker menyebut container sebagai alternatif yang ringan dan hemat biaya dibandi
 
 Google Cloud mendefinisikan container sebagai paket kode aplikasi beserta dependensi seperti versi runtime dan library. Yang dipaketkan adalah image; container adalah instance yang berjalan. Manfaat yang disebut: pemisahan tanggung jawab (developer fokus logika, operasi fokus deployment), portabilitas beban kerja, isolasi aplikasi, batch processing, dan hybrid cloud.
 
-Penggunaannya: pengembangan agile, efisiensi operasi, menjalankan di mana saja, microservices (satu container per service), modernisasi aplikasi lama, dan pipeline CI/CD yang konsisten. Untuk banyak container, orkestrasi seperti [[Kubernetes\|Kubernetes]] mengambil alih penjadwalan dan replikasi; [[References/LXC\|LXC]] menunjukkan container sistem yang lebih mirip VM ringan.
+Penggunaannya: pengembangan agile, efisiensi operasi, menjalankan di mana saja, microservices (satu container per service), modernisasi aplikasi lama, dan pipeline CI/CD yang konsisten. Untuk banyak container, orkestrasi seperti [[References/Kubernetes\|Kubernetes]] mengambil alih penjadwalan dan replikasi; [[References/LXC\|LXC]] menunjukkan container sistem yang lebih mirip VM ringan.
 
 ## Arsitektur client-server
 

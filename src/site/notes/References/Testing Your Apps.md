@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"dg-path":"Testing Your Apps.md","permalink":"/testing-your-apps/","title":"Testing Your Apps","hideInFiletree":true,"tags":["references","programming","testing","ci-cd","devops"],"noteIcon":"","dg-note-properties":{"title":"Testing Your Apps","category":"references","tags":["references","programming","testing","ci-cd","devops"],"sources":["_raw/articles/testing-your-apps-research-packet.md","_raw/articles/integration-testing-user-summary-2026-09-25.md"],"created":"2026-09-04","updated":"2026-09-25","confidence":"high"}}
+{"dg-publish":true,"dg-path":"Testing Your Apps.md","permalink":"/testing-your-apps/","title":"Testing Your Apps","hideInFiletree":true,"tags":["references","programming","testing","ci-cd","devops"],"noteIcon":"","dg-note-properties":{"title":"Testing Your Apps","categories":["Software Systems"],"tags":["references","programming","testing","ci-cd","devops"],"sources":["_raw/articles/testing-your-apps-research-packet.md","_raw/articles/integration-testing-user-summary-2026-09-25.md"],"created":"2026-09-04","updated":"2026-12-05","confidence":"high"}}
 ---
 
 
@@ -81,6 +81,8 @@ Klaim produktivitas TDD dan BDD pada sumber ini bersifat laporan praktisi dan ve
 - [[TDD starts from a failing test\|TDD starts from a failing test]]
 - [[BDD agrees on examples before code\|BDD agrees on examples before code]]
 - [[CI gates every change early\|CI gates every change early]]
+- [[References/CircleCI\|CircleCI]]
+- [[Affected-test selection trades coverage for feedback speed\|Affected-test selection trades coverage for feedback speed]]
 - [[References/Jest\|Jest]]
 - [[References/Vitest\|Vitest]]
 - [[References/Cypress\|Cypress]]

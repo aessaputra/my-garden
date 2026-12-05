@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"dg-path":"GitHub.md","permalink":"/git-hub/","title":"GitHub","hideInFiletree":true,"tags":["git","github","version-control","programming","tutorial","guide"],"noteIcon":"","dg-note-properties":{"title":"GitHub","category":"references","tags":["git","github","version-control","programming","tutorial","guide"],"sources":["_raw/articles/github-hello-world.md","_raw/articles/github-skills-quickstart.md","_raw/articles/github-skills-content-model.md","_raw/articles/github-how-github-works-youtube.md","_raw/articles/github-home-2026-11-26.md","_raw/articles/github-platform-2026-11-26.md","_raw/articles/github-actions-features-2026-11-26.md","_raw/articles/github-copilot-features-2026-11-26.md","_raw/articles/github-codespaces-features-2026-11-26.md","_raw/articles/ooloo-github-flow-course-2026-11-26.md","_raw/articles/ooloo-git-workflows-2026-11-26.md","_raw/articles/ooloo-the-flow-2026-11-26.md","_raw/articles/ooloo-when-complicated-2026-11-26.md","_raw/articles/ooloo-merge-vs-squash-2026-11-26.md"],"created":"2026-08-21","updated":"2026-11-26"}}
+{"dg-publish":true,"dg-path":"GitHub.md","permalink":"/git-hub/","title":"GitHub","hideInFiletree":true,"tags":["git","github","version-control","programming","tutorial","guide"],"noteIcon":"","dg-note-properties":{"title":"GitHub","categories":["Software Systems"],"tags":["git","github","version-control","programming","tutorial","guide"],"sources":["_raw/articles/github-hello-world.md","_raw/articles/github-skills-quickstart.md","_raw/articles/github-skills-content-model.md","_raw/articles/github-how-github-works-youtube.md","_raw/articles/github-home-2026-11-26.md","_raw/articles/github-platform-2026-11-26.md","_raw/articles/github-actions-features-2026-11-26.md","_raw/articles/github-copilot-features-2026-11-26.md","_raw/articles/github-codespaces-features-2026-11-26.md","_raw/articles/ooloo-github-flow-course-2026-11-26.md","_raw/articles/ooloo-git-workflows-2026-11-26.md","_raw/articles/ooloo-the-flow-2026-11-26.md","_raw/articles/ooloo-when-complicated-2026-11-26.md","_raw/articles/ooloo-merge-vs-squash-2026-11-26.md"],"created":"2026-08-21","updated":"2026-12-05"}}
 ---
 
 GitHub adalah layanan hosting untuk repository Git dan tempat orang membangun software bersama.
@@ -111,7 +111,7 @@ Beranda github.com adalah portal produk, bukan dokumentasi. Klaim di bagian ini 
 
 ### Platform
 
-GitHub menyatukan repository, Issues dan Projects, pull request dan review, Actions, serta keamanan kode. Agen bisa dihubungkan lewat GitHub MCP server, API, atau CLI; issue bisa ditugaskan ke Copilot, dan Copilot bisa diminta menangani komentar atau check yang gagal. Dependabot memperbarui dependency rentan, sedangkan Copilot Autofix menangani alert code scanning. Sisi agen dibahas di [[References/GitHub Copilot\|GitHub Copilot]], dan model Git di belakang repository di [[References/Git\|Git]].
+GitHub menyatukan repository, Issues dan Projects, pull request dan review, [[References/GitHub Actions\|Actions]], serta keamanan kode. Agen bisa dihubungkan lewat GitHub MCP server, API, atau CLI; issue bisa ditugaskan ke Copilot, dan Copilot bisa diminta menangani komentar atau check yang gagal. Dependabot memperbarui dependency rentan, sedangkan Copilot Autofix menangani alert code scanning. Sisi agen dibahas di [[References/GitHub Copilot\|GitHub Copilot]], dan model Git di belakang repository di [[References/Git\|Git]].
 
 ### Copilot
 
@@ -120,10 +120,6 @@ Copilot diposisikan sebagai AI coding agent, bukan hanya autocomplete: satu sesi
 Plan yang tersedia: Free, Pro, Pro+, Max, Business, dan Enterprise. Chat dan sesi agen memakai AI Credits (1 credit = USD 0,01), sedangkan completion dan next edit tetap unlimited di plan berbayar. Free dibatasi 2.000 completion per bulan dan model entry-level. Business dan Enterprise mengatur batas pemakaian; jika tambahan berbayar tidak diizinkan, Copilot berhenti sampai siklus berikutnya.
 
 Filter kode publik bersifat opsional dan menahan saran yang cocok dengan kode publik sepanjang 65 lexeme atau lebih (sekitar 150 karakter). Halaman Copilot sendiri menyatakan saran bisa mengandung pola tidak aman dan kualitas prompt non-Inggris lebih rendah; ini alat bantu, bukan pengganti developer.
-
-### Actions
-
-Actions menjalankan CI/CD dari event repository. Runner hosted mencakup Linux, macOS, Windows, ARM, GPU, dan container; matrix build menguji beberapa versi sekaligus; secret terenkripsi disimpan di level repository, environment, atau organisasi; multi-container test bisa memakai docker-compose. Marketplace menyediakan action siap pakai, dan self-hosted runner tersedia untuk kebutuhan khusus. Actions gratis untuk repository publik, tetapi menit runner dan batas plan tetap berlaku.
 
 ### Codespaces
 
@@ -168,6 +164,11 @@ Halaman platform menyebut 220 juta developer, 800 juta repository publik, dan 1,
 ## Lihat juga
 
 - [[References/Git\|Git]]: software version control yang dipakai GitHub, konsep snapshot dan command line
+- [[References/GitHub Actions\|GitHub Actions]]: workflow, job, step, action, runner, permission, harga, dan batas platform CI/CD GitHub
 - [[References/HTTP\|HTTP]]: protokol saat push dan pull ke remote
 - [[References/How Does Internet Work\|How Does Internet Work]]: fondasi jaringan
 - [[References/DNS\|DNS]] dan [[References/Domain Name\|Domain Name]]: penerjemahan nama domain GitHub ke alamat server
+
+## Sumber
+
+Daftar paket raw lengkap ada di `sources` frontmatter; ringkasan tiap sumber ada di badan halaman. Detail Actions ada di [[References/GitHub Actions\|GitHub Actions]].

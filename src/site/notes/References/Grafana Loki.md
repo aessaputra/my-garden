@@ -2,7 +2,7 @@
 {"dg-publish":true,"dg-path":"Grafana Loki.md","permalink":"/grafana-loki/","title":"Grafana Loki","hideInFiletree":true,"tags":["references","devops","monitoring","metrics","storage"],"noteIcon":"","dg-note-properties":{"title":"Grafana Loki","aliases":["Loki","Grafana Loki OSS","Cloud Logs"],"categories":["Software Systems"],"type":"reference","tags":["references","devops","monitoring","metrics","storage"],"sources":["_raw/articles/grafana-loki-homepage-2026-12-05.md","_raw/articles/grafana-loki-overview-2026-12-05.md","_raw/articles/grafana-loki-architecture-2026-12-05.md","_raw/articles/grafana-loki-deployment-modes-2026-12-05.md","_raw/articles/grafana-loki-components-2026-12-05.md","_raw/articles/grafana-loki-promtail-2026-12-05.md","_raw/articles/grafana-loki-query-2026-12-05.md"],"created":"2026-12-05","updated":"2026-12-05","confidence":"high"}}
 ---
 
-Grafana Loki adalah sistem agregasi log yang horizontally scalable, highly available, dan multi-tenant, terinspirasi Prometheus. Proyek ini dimulai di Grafana Labs pada 2018 dan dirilis dengan lisensi AGPLv3. Berbeda dari Prometheus yang menarik metrik, Loki menerima log lewat push dari agen. Loki juga bukan antarmuka: query dijalankan lewat Grafana, LogCLI, atau API langsung.
+Grafana Loki adalah sistem agregasi log yang horizontally scalable, highly available, dan multi-tenant, terinspirasi Prometheus. Proyek ini dimulai di Grafana Labs pada 2018 dan dirilis dengan lisensi AGPLv3. Berbeda dari [[References/Prometheus\|Prometheus]] yang menarik metrik, Loki menerima log lewat push dari agen. Loki juga bukan antarmuka: query dijalankan lewat [[References/Grafana\|Grafana]], LogCLI, atau API langsung.
 
 ## Model data
 
