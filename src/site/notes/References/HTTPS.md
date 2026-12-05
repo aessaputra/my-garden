@@ -1,65 +1,63 @@
 ---
-{"dg-publish":true,"dg-path":"HTTPS.md","permalink":"/https/","title":"HTTPS","hideInFiletree":true,"tags":["references","security","programming","http","networking"],"noteIcon":"","dg-note-properties":{"title":"HTTPS","category":"references","tags":["references","security","programming","http","networking"],"sources":["_raw/articles/https-expanded.md"],"created":"2026-08-29","updated":"2026-08-29","confidence":"high"}}
+{"dg-publish":true,"dg-path":"HTTPS.md","permalink":"/https/","title":"HTTPS","hideInFiletree":true,"tags":["references","security","programming","http","networking"],"noteIcon":"","dg-note-properties":{"title":"HTTPS","category":"references","tags":["references","security","programming","http","networking"],"sources":["_raw/articles/https-expanded.md","_raw/articles/cloudflare-what-is-https-2026-12-05.md","_raw/articles/webdev-why-https-2026-12-05.md"],"created":"2026-08-29","updated":"2026-12-05","confidence":"high"}}
 ---
 
 ![2026-08-29-how-https-works.jpeg](/img/user/Attachments/2026-08-29-how-https-works.jpeg)
-HTTPS (*Hypertext Transfer Protocol Secure*) adalah penggunaan HTTP melalui saluran yang diamankan oleh TLS (*Transport Layer Security*). TLS melindungi komunikasi selama transit melalui tiga sifat utama: kerahasiaan, integritas, dan autentikasi. Perlindungan ini berlaku pada header dan isi pesan HTTP setelah *handshake* selesai.
+HTTPS (*Hypertext Transfer Protocol Secure*) adalah HTTP yang dikirim lewat koneksi TLS (*Transport Layer Security*). Setelah *handshake*, TLS menjaga kerahasiaan dan integritas data selama transit, serta membantu klien memastikan identitas server. Pada situs publik, autentikasi biasanya hanya berjalan dari klien ke server; autentikasi klien tersedia, tetapi bukan pengaturan umum.
 
-HTTPS diperlukan bukan hanya untuk layanan perbankan dan surel. Situs biasa juga memerlukan perlindungan karena pihak yang menguasai jaringan dapat membaca lalu lintas HTTP, mengubah halaman, menyisipkan skrip, atau mengarahkan pengguna ke konten palsu. Browser juga memperlakukan halaman HTTPS sebagai *secure context*, dan banyak Web API hanya tersedia dalam konteks tersebut.
+HTTPS tetap berguna meski situs tidak menangani transaksi sensitif. Tanpanya, orang yang bisa mengamati jaringan dapat membaca atau mengubah isi halaman. Browser juga mensyaratkan *secure context* untuk banyak Web API, jadi beberapa fitur web tidak tersedia lewat HTTP biasa.
 
 ## Jaminan yang diberikan HTTPS
 
-Kerahasiaan berarti data aplikasi yang dikirim setelah saluran terbentuk hanya dapat dibaca oleh kedua endpoint. Integritas membuat perubahan terhadap data selama transit dapat dideteksi, sedangkan autentikasi memungkinkan klien memastikan identitas server dan, pada penggunaan tertentu, server juga dapat mengautentikasi klien.
+Kerahasiaan berarti pihak di antara kedua endpoint TLS tidak dapat membaca isi aplikasi. Integritas membuat perubahan data selama transit terdeteksi. Autentikasi membantu klien memastikan bahwa ia terhubung ke server yang memiliki sertifikat valid untuk nama domain tersebut.
 
-HTTPS tidak membuat situs otomatis aman dari seluruh serangan. TLS tidak memperbaiki kerentanan aplikasi seperti injeksi SQL, *cross-site scripting*, kontrol akses yang lemah, malware pada endpoint, atau kebocoran data setelah informasi mencapai server. TLS 1.3 juga tidak menyembunyikan panjang data yang dikirim, sehingga metadata dan pola lalu lintas tertentu masih dapat diamati.
+HTTPS tidak memperbaiki kerentanan aplikasi seperti injeksi SQL, *cross-site scripting*, atau kontrol akses yang lemah. TLS juga tidak melindungi data sebelum dienkripsi atau setelah didekripsi. Malware di perangkat, server yang diretas, pencatatan aplikasi yang tidak aman, dan pihak yang sah di endpoint tetap dapat melihat data dalam bentuk terbuka.
 
-Ikon koneksi aman menunjukkan bahwa browser membangun saluran terenkripsi ke pemegang sertifikat yang valid untuk domain tersebut. Ikon itu tidak menjamin bahwa isi situs dapat dipercaya, bahwa perusahaan di balik situs bereputasi baik, atau bahwa pengguna sedang berinteraksi dengan layanan yang memang mereka maksud jika domainnya menyerupai domain lain.
+Ikon koneksi aman hanya menunjukkan bahwa browser membangun koneksi TLS yang valid untuk domain itu. Ikon tersebut bukan penilaian atas isi situs, reputasi pemiliknya, atau kemiripan domain dengan layanan yang ingin dituju pengguna.
 
 ## Cara kerja TLS
 
-Sebelum HTTP dipertukarkan, klien dan server menjalankan TLS *handshake*. Tahap ini menegosiasikan versi protokol dan algoritma kriptografi, membentuk material kunci bersama, serta mengautentikasi server. Autentikasi klien bersifat opsional.
+Sebelum HTTP dipertukarkan, klien dan server menjalankan TLS *handshake*. Mereka menyepakati parameter kriptografi dan membentuk kunci sesi. Dalam HTTPS publik, sertifikat biasanya mengautentikasi server; autentikasi klien bersifat opsional.
 
-Pada TLS 1.3, klien mengirim `ClientHello` yang memuat versi yang ditawarkan, pasangan algoritma simetris dan hash, serta material pertukaran kunci atau identitas PSK bila tersedia. Server memilih parameter melalui `ServerHello`; pesan sesudah tahap pertukaran kunci dilindungi dengan kunci yang telah diturunkan. Pesan sertifikat, `CertificateVerify`, dan `Finished` mengikat identitas endpoint pada pertukaran kunci serta membuktikan integritas *handshake*.
+Pada TLS 1.3, klien mengirim `ClientHello` dengan versi dan parameter yang ditawarkan serta material pertukaran kunci atau identitas PSK. Server memilih parameter lewat `ServerHello`. Pesan setelah pertukaran kunci dilindungi oleh kunci yang telah diturunkan. Sertifikat, `CertificateVerify`, dan `Finished` mengikat identitas server pada pertukaran kunci dan membuktikan integritas *handshake*.
 
-Setelah *handshake* selesai, *record protocol* membagi lalu lintas aplikasi menjadi rekaman dan melindungi setiap rekaman dengan kunci lalu lintas. Enkripsi simetris digunakan untuk data aplikasi karena efisien, sementara kriptografi kunci publik berperan dalam autentikasi dan pembentukan rahasia bersama.
+Setelah *handshake*, *record protocol* membagi lalu lintas aplikasi menjadi rekaman dan melindungi tiap rekaman dengan kunci simetris. Kriptografi kunci publik dipakai untuk autentikasi dan pembentukan rahasia bersama, bukan untuk mengenkripsi seluruh data aplikasi.
 
-TLS 1.3 menghapus algoritma lama, mewajibkan algoritma AEAD, mengenkripsi seluruh pesan *handshake* setelah `ServerHello`, dan menyediakan *forward secrecy* untuk mekanisme pertukaran kunci publiknya. Mode 0-RTT dapat mengurangi latensi pada koneksi lanjutan, tetapi perlindungannya lebih lemah terhadap pemutaran ulang dan tidak memberikan jaminan *forward secrecy* yang sama, sehingga penggunaannya perlu dibatasi pada operasi yang aman untuk diulang.
+TLS 1.3 mewajibkan algoritma AEAD, mengenkripsi pesan *handshake* setelah `ServerHello`, dan menyediakan *forward secrecy* untuk pertukaran kunci ephemeral. Mode 0-RTT dapat menghemat satu perjalanan jaringan pada koneksi lanjutan, tetapi rentan terhadap pemutaran ulang dan tidak memberi *forward secrecy* yang sama. Batasi 0-RTT pada operasi yang aman jika dikirim ulang.
 
 ## Sertifikat dan rantai kepercayaan
 
-Sertifikat digital mengikat nama domain pada kunci publik server melalui tanda tangan digital. Browser memeriksa kecocokan nama host, masa berlaku, tanda tangan, penggunaan sertifikat, dan jalur sertifikasi menuju akar yang dipercaya. Validasi nama host bersifat menentukan karena sertifikat yang sah tetapi tidak cocok dengan domain tujuan tidak membuktikan identitas server yang dimaksud.
+Sertifikat digital mengikat nama domain ke kunci publik server melalui tanda tangan CA. Browser memeriksa nama host, masa berlaku, tanda tangan, penggunaan sertifikat, dan jalur sertifikasi ke akar yang dipercaya. Sertifikat yang sah tetapi tidak cocok dengan domain tujuan tidak membuktikan identitas server yang diminta.
 
-Sertifikat situs biasanya ditandatangani oleh CA perantara, lalu CA perantara terhubung ke CA akar yang berada dalam *trust store* browser atau sistem operasi. Server perlu mengirim sertifikat endpoint beserta sertifikat perantara yang diperlukan agar klien dapat membangun jalur tanda tangan menuju akar terpercaya. Kegagalan mengirim rantai yang tepat dapat menyebabkan sertifikat bekerja pada sebagian klien tetapi gagal pada klien lain.
+Sertifikat situs biasanya ditandatangani CA perantara. Server mengirim sertifikat endpoint beserta sertifikat perantara yang diperlukan agar klien dapat membangun rantai ke akar di *trust store* browser atau sistem operasi. Rantai yang tidak lengkap bisa berhasil pada sebagian klien dan gagal pada klien lain.
 
-Certificate Authority seperti Let's Encrypt mengotomatiskan penerbitan melalui ACME. Klien ACME membuktikan kendali atas domain dengan tantangan DNS atau HTTP, membuat CSR yang ditandatangani oleh kunci privat, kemudian meminta CA menerbitkan sertifikat untuk kunci publik tersebut. Perpanjangan mengulangi validasi domain dan permintaan sertifikat, sehingga pengelolaan sertifikat sebaiknya diotomatisasi.
+CA seperti Let's Encrypt menerbitkan sertifikat lewat ACME. Klien membuktikan kendali atas domain melalui tantangan DNS atau HTTP, membuat CSR yang ditandatangani kunci privat, lalu meminta CA menerbitkan sertifikat untuk kunci publik terkait. Proses perpanjangan mengulangi validasi domain, sehingga pembaruan sertifikat layak diotomatisasi.
 
-Kunci privat harus tetap berada di bawah kendali operator dan tidak dikirim bersama sertifikat. Jika kunci privat bocor, penyerang dapat menyamar sebagai server selama sertifikat masih diterima, sehingga operator perlu mengganti kunci, menerbitkan sertifikat baru, dan mencabut sertifikat yang terdampak.
+Kunci privat harus tetap berada di bawah kendali operator dan tidak dikirim bersama sertifikat. Jika kunci bocor, operator perlu menggantinya, menerbitkan sertifikat baru, dan mencabut sertifikat yang terdampak.
 
 ## Versi TLS dan konfigurasi
 
-IETF melarang negosiasi SSL 2.0, SSL 3.0, TLS 1.0, dan TLS 1.1. Panduan IETF tahun 2022 mewajibkan dukungan TLS 1.2, menganjurkan dukungan TLS 1.3, dan mengharuskan TLS 1.3 diprioritaskan ketika tersedia. RFC 9846 kemudian memperbarui spesifikasi TLS 1.3 dan melarang negosiasi TLS 1.0 serta TLS 1.1.
+IETF melarang negosiasi SSL 2.0, SSL 3.0, TLS 1.0, dan TLS 1.1. Panduan IETF tahun 2022 mewajibkan dukungan TLS 1.2 dan menganjurkan TLS 1.3. RFC 9846 kemudian memperbarui spesifikasi TLS 1.3 serta melarang TLS 1.0 dan 1.1.
 
-Konfigurasi server menentukan versi TLS, algoritma, sertifikat, dan parameter lain yang dapat dinegosiasikan. Operator sebaiknya memakai konfigurasi modern dari perangkat lunak server atau generator konfigurasi yang terpelihara, bukan merakit daftar *cipher suite* lama secara manual. Dukungan protokol usang demi kompatibilitas menambah jalur serangan dan sebaiknya dipertahankan hanya jika kebutuhan klien benar-benar mengharuskannya.
+Konfigurasi server menentukan versi TLS, algoritma, sertifikat, dan parameter lain yang dapat dinegosiasikan. Gunakan konfigurasi modern yang dipelihara oleh perangkat lunak server atau generator konfigurasi. Jangan menyalin daftar *cipher suite* lama tanpa memeriksa kebutuhan klien dan dukungan saat ini.
 
 ## Pengalihan HTTP dan HSTS
 
-Situs publik dapat tetap mendengarkan port 80 untuk mengalihkan permintaan HTTP ke URL HTTPS pada host dan path yang sama. Namun, permintaan HTTP pertama belum dilindungi TLS sehingga penyerang jaringan dapat mencegah pengalihan atau melakukan *SSL stripping*.
+Situs publik dapat mendengarkan port 80 untuk mengalihkan permintaan HTTP ke HTTPS. Namun, permintaan HTTP pertama belum dilindungi TLS. Penyerang jaringan dapat mencegah pengalihan atau mencoba *SSL stripping*.
 
-Header `Strict-Transport-Security` atau HSTS memberi tahu browser agar memakai HTTPS pada permintaan berikutnya dan menolak opsi untuk melewati galat sertifikat. Header ini hanya diproses ketika diterima melalui HTTPS; browser mengabaikannya jika dikirim melalui HTTP.
+Header `Strict-Transport-Security` (HSTS) meminta browser memakai HTTPS pada koneksi berikutnya dan menolak pilihan untuk melewati galat sertifikat. Browser hanya memproses HSTS jika header diterima melalui HTTPS.
 
-Contoh kebijakan HSTS:
+Contoh kebijakan:
 
 ```http
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 ```
 
-`max-age` menentukan berapa lama kebijakan disimpan, sedangkan `includeSubDomains` memperluasnya ke subdomain. Opsi `preload` memungkinkan domain diajukan ke daftar yang ditanamkan pada browser, sehingga permintaan pertama dapat ditingkatkan ke HTTPS sebelum browser pernah menerima header dari situs. Penerapan `includeSubDomains` dan *preload* harus didahului audit seluruh subdomain karena host yang belum mendukung HTTPS dapat menjadi tidak dapat diakses.
+`max-age` menentukan lama kebijakan disimpan. `includeSubDomains` memperluasnya ke subdomain. Domain dapat diajukan ke daftar *preload* browser agar koneksi pertama pun memakai HTTPS. Audit semua subdomain lebih dulu, karena host yang belum mendukung HTTPS bisa menjadi tidak dapat diakses.
 
 ## Mixed content
 
-Perlindungan halaman HTTPS dapat rusak jika halaman memuat skrip, stylesheet, gambar, font, atau unduhan melalui HTTP. Kondisi ini disebut *mixed content* karena dokumen utama memakai saluran aman sedangkan sebagian sumber daya melewati saluran yang dapat dibaca atau diubah penyerang.
-
-Browser membagi *mixed content* menjadi konten yang dapat ditingkatkan otomatis dan konten yang harus diblokir. Permintaan aktif seperti skrip, stylesheet, `fetch()`, `XMLHttpRequest`, dan font termasuk konten yang diblokir, sedangkan sebagian gambar, audio, dan video dapat ditingkatkan dari HTTP ke HTTPS oleh browser. Solusi yang tepat adalah menyediakan seluruh dokumen, subresource, dan unduhan melalui HTTPS serta menguji konsol browser untuk menemukan referensi yang masih tidak aman.
+Halaman HTTPS masih dapat memuat sumber daya melalui HTTP. Skrip, stylesheet, gambar, font, atau unduhan seperti ini dapat dibaca atau diubah di jaringan. Browser memblokir sebagian *mixed content* aktif dan meningkatkan sebagian gambar, audio, atau video ke HTTPS secara otomatis. Perbaikan yang paling dapat diandalkan adalah menyediakan semua halaman dan sumber daya melalui HTTPS, lalu memeriksa konsol browser untuk URL yang masih tidak aman.
 
 Kebijakan berikut dapat membantu migrasi URL lama:
 
@@ -67,21 +65,48 @@ Kebijakan berikut dapat membantu migrasi URL lama:
 Content-Security-Policy: upgrade-insecure-requests
 ```
 
-Kebijakan tersebut meminta browser memperlakukan URL sumber daya HTTP sebagai HTTPS, tetapi tidak menggantikan HSTS untuk navigasi menuju situs.
+Kebijakan ini meminta browser mencoba HTTPS untuk URL sumber daya HTTP. Ia tidak menggantikan HSTS untuk navigasi ke situs.
 
 ## Batas perlindungan
 
-HTTPS melindungi data ketika bergerak antara endpoint TLS, bukan sebelum data dienkripsi atau setelah data didekripsi. Browser yang telah disusupi, ekstensi berbahaya, server yang diretas, pencatatan aplikasi yang tidak aman, dan pihak yang sah di endpoint masih dapat mengakses data dalam bentuk terbuka.
+TLS melindungi data di antara endpoint TLS. TLS tidak menyembunyikan seluruh metadata koneksi: alamat IP tujuan dan pola ukuran atau waktu lalu lintas masih dapat diamati. TLS 1.3 tidak menyembunyikan panjang data, meskipun *padding* dapat mengurangi informasi yang tampak.
 
-TLS juga tidak menyembunyikan seluruh metadata koneksi. Spesifikasi TLS menyatakan bahwa panjang data tidak disembunyikan, meskipun rekaman dapat diberi padding untuk mengurangi informasi yang tersedia bagi analisis lalu lintas. Alamat IP tujuan dan karakteristik koneksi juga tetap dapat terlihat oleh infrastruktur jaringan yang meneruskan paket.
-
-Proxy penghenti TLS, CDN, dan *load balancer* membentuk endpoint TLS tersendiri. Jika TLS berakhir pada perantara tersebut, operator perlu memastikan koneksi lanjutan ke server asal juga terlindungi dan bahwa kepercayaan antarbagian sistem dikonfigurasi dengan benar.
+Jika CDN, *proxy*, atau *load balancer* mengakhiri TLS, perangkat itu menjadi endpoint TLS. Operator perlu melindungi koneksi lanjutannya ke server asal dan mengatur kepercayaan antarbagian sistem dengan benar.
 
 ## Praktik operasional
 
-Penerapan HTTPS yang sehat mencakup penerbitan dan perpanjangan sertifikat secara otomatis, perlindungan kunci privat, pemantauan masa berlaku, pengiriman rantai sertifikat yang lengkap, serta pengujian konfigurasi setelah setiap perubahan. Semua halaman, API, subresource, dan unduhan harus tersedia melalui HTTPS agar tidak ada bagian aplikasi yang kembali ke saluran tidak aman.
+Otomatiskan penerbitan dan perpanjangan sertifikat. Lindungi kunci privat, pantau masa berlaku, kirim rantai sertifikat yang lengkap, dan uji konfigurasi setelah perubahan. Pastikan halaman, API, sumber daya, dan unduhan tetap tersedia melalui HTTPS.
 
-Operator juga perlu memantau kegagalan *handshake*, galat nama host, sertifikat kedaluwarsa, dan klien yang masih meminta protokol lama. HSTS sebaiknya diterapkan bertahap dengan `max-age` rendah saat pengujian, lalu dinaikkan setelah seluruh host dan subdomain dipastikan mendukung HTTPS. Dengan konfigurasi dan operasi yang tepat, HTTPS menyediakan autentikasi server, kerahasiaan, dan integritas selama transit, tetapi keamanan aplikasi tetap memerlukan kontrol pada setiap lapisan lain.
+Pantau kegagalan *handshake*, nama host yang tidak cocok, sertifikat kedaluwarsa, dan klien yang masih meminta protokol lama. Terapkan HSTS bertahap: uji dengan `max-age` rendah sebelum menaikkannya atau mengaktifkan `includeSubDomains` dan *preload*.
+
+## HTTPS untuk semua situs
+
+Google menyarankan HTTPS di seluruh situs, termasuk yang tidak menangani kata sandi atau data sensitif. Permintaan HTTP dapat mengungkap halaman yang dibuka pengguna. Jika riwayat kunjungan digabungkan, pihak lain mungkin menyimpulkan minat atau kondisi mereka. HTTPS menyembunyikan isi permintaan, tetapi tidak semua metadata jaringan.
+
+HTTPS juga menjadi syarat *secure context* untuk API seperti `getUserMedia()` dan service worker, yang dipakai sebagian aplikasi web dan PWA. Syarat ini berbeda dari izin pengguna: service worker tidak memunculkan dialog izin sendiri, sedangkan API seperti kamera atau notifikasi dapat meminta izin.
+
+## Koreksi terhadap artikel Cloudflare
+
+1. **"Menggunakan dua kunci berbeda untuk mengenkripsi komunikasi."** Kunci publik dan privat berperan dalam autentikasi dan pembentukan kunci sesi. Kunci simetris sesi yang mengenkripsi data aplikasi.
+2. **"Gembok menandakan halaman aman."** Gembok menunjukkan koneksi TLS yang valid untuk domain, bukan bahwa situs bebas XSS, kontrol akses lemah, atau konten menipu.
+3. **"HTTPS memakai port 443, berbeda dari HTTP."** 443 adalah port default terdaftar, bukan identitas protokol. HTTPS dapat berjalan di port lain; port 443 juga dapat membawa protokol lain.
+4. **"Halaman mengirim sertifikat SSL."** Server mengirim sertifikat saat *handshake*, bukan pada setiap permintaan halaman. "Sertifikat SSL" adalah sebutan umum untuk sertifikat TLS/X.509.
+5. **"Sertifikat membuktikan penyedia adalah seperti yang diklaim."** PKI membuktikan kendali atas domain, bukan identitas hukum atau reputasi pemiliknya.
+6. **"HTTPS menghilangkan kemampuan pihak ketiga menyuntikkan iklan."** TLS mencegah injeksi oleh perantara jaringan, bukan injeksi dari pemilik situs, server yang diretas, ekstensi berbahaya, atau XSS.
+7. **"Semua komunikasi HTTP berupa teks polos."** Isi HTTP tidak terenkripsi, tetapi HTTPS pun masih dapat membocorkan IP tujuan, SNI tanpa ECH, dan pola waktu atau volume lalu lintas.
+
+## Koreksi terhadap artikel Google
+
+1. **"HTTPS mencegah penyadap mendengarkan komunikasi."** Isi aplikasi terlindungi, tetapi IP, SNI tanpa ECH, serta pola waktu dan volume masih dapat diamati.
+2. **"Intrusi bisa terjadi di mesin pengguna."** TLS berakhir di browser. Malware, ekstensi, atau endpoint yang disusupi tetap dapat membaca data setelah dekripsi.
+3. **Contoh karyawan yang kondisi kesehatannya terungkap dari artikel medis.** Ini ilustrasi, bukan temuan terukur. Di jaringan korporat, DNS dan SNI dapat tetap terlihat meski HTTPS aktif, kecuali perlindungan seperti DoH dan ECH digunakan.
+4. **"Fitur memerlukan izin eksplisit melalui HTTPS."** *Secure context* adalah syarat teknis, sedangkan dialog izin merupakan mekanisme terpisah dari TLS.
+5. **"Service worker memerlukan izin eksplisit."** Service worker memerlukan *secure context*, tetapi tidak memunculkan prompt izin dengan sendirinya. API seperti kamera atau notifikasi dapat meminta izin.
+6. Halaman tidak bertanggal dan URL lama mengalihkan ke `web.dev/articles/why-https`. Perlakukan isinya sebagai materi edukasi, bukan dokumentasi terkini untuk perilaku browser.
+
+## Verifikasi
+
+OpenSSL lokal versi 3.0.13 menyediakan `-no_ssl3` dan `-tls1_3`, tetapi tidak menyediakan pemilih `-ssl3`. `getent services https` menghasilkan `443/tcp`, sedangkan `http` menghasilkan `80/tcp`; keduanya port default, bukan penanda yang menentukan protokol. Penjelasan tentang *secure context* dirujuk ke MDN. Kedua artikel tidak mencantumkan tanggal terbit; tanggal akses 2026-12-05. Tidak ada konfigurasi atau layanan yang diubah.
 
 ## Lihat juga
 
@@ -102,3 +127,6 @@ Operator juga perlu memantau kegagalan *handshake*, galat nama host, sertifikat 
 - [RFC 9325: Secure Use of TLS and DTLS](https://www.rfc-editor.org/rfc/rfc9325.html): rekomendasi versi protokol dan konfigurasi TLS yang aman.
 - [How Let's Encrypt Works](https://letsencrypt.org/how-it-works): validasi domain, penerbitan, perpanjangan, dan pencabutan sertifikat melalui ACME.
 - [Let's Encrypt Chains of Trust](https://letsencrypt.org/certificates): CA akar, CA perantara, dan pembentukan rantai sertifikat menuju akar tepercaya.
+- [Secure contexts: MDN](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts): definisi *secure context* dan API yang memerlukannya.
+- [What is HTTPS? oleh Cloudflare Learning](https://www.cloudflare.com/en-gb/learning/ssl/what-is-https/): definisi HTTPS, TLS/SSL, port 443, dan sertifikat; tidak bertanggal. Disimpan sebagai `_raw/articles/cloudflare-what-is-https-2026-12-05.md`.
+- [Why HTTPS matters oleh web.dev/Google](https://developers.google.com/web/fundamentals/security/encrypt-in-transit/why-https) (mengalihkan ke `web.dev/articles/why-https`): integritas, privasi agregat, dan fitur yang membutuhkan *secure context*. Disimpan sebagai `_raw/articles/webdev-why-https-2026-12-05.md`.

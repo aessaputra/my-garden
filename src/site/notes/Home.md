@@ -11,10 +11,10 @@ I use this space to explore technical ideas, share [[Craft\|the things I build]]
 Everything here is meant to be useful twice: *once while I am learning it, and again when I need it later.*
 
 ## Recent
+- [[References/Amazon Web Services\|Amazon Web Services]]
+- [[References/HTTPS\|HTTPS]]
 - [[References/Serverless\|Serverless]]
 - [[References/AWS Lambda\|AWS Lambda]]
 - [[References/scp\|scp]]
-- [[References/SSH\|SSH]]
-- [[References/HTTPS\|HTTPS]]
 
 { .block-language-dataview}
