@@ -11,10 +11,10 @@ I use this space to explore technical ideas, share [[Craft\|the things I build]]
 Everything here is meant to be useful twice: *once while I am learning it, and again when I need it later.*
 
 ## Recent
-- [[Agentless automation trades installed agents for existing OS access\|Agentless automation trades installed agents for existing OS access]]
-- [[References/Ansible\|Ansible]]
 - [[Cloud certification rewards scenario mapping over product memorization\|Cloud certification rewards scenario mapping over product memorization]]
-- [[References/Cloudflare\|Cloudflare]]
 - [[References/Bangkit\|Bangkit]]
+- [[References/Ansible\|Ansible]]
+- [[Agentless automation trades installed agents for existing OS access\|Agentless automation trades installed agents for existing OS access]]
+- [[References/Cloudflare\|Cloudflare]]
 
 { .block-language-dataview}

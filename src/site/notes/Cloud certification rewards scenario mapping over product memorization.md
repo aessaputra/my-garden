@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/cloud-certification-rewards-scenario-mapping-over-product-memorization/","title":"Cloud certification rewards scenario mapping over product memorization","tags":["google-cloud","learning-resources","job"],"noteIcon":"","dg-note-properties":{"title":"Cloud certification rewards scenario mapping over product memorization","categories":["Career"],"type":"evergreen","tags":["google-cloud","learning-resources","job"],"created":"2026-12-05","updated":"2026-12-05","publish":true}}
+{"dg-publish":true,"permalink":"/cloud-certification-rewards-scenario-mapping-over-product-memorization/","title":"Cloud certification rewards scenario mapping over product memorization","hideInFiletree":true,"tags":["google-cloud","learning-resources","job"],"noteIcon":"","dg-note-properties":{"title":"Cloud certification rewards scenario mapping over product memorization","categories":["Career"],"type":"evergreen","tags":["google-cloud","learning-resources","job"],"created":"2026-12-05","updated":"2026-12-05","publish":true}}
 ---
 
 Sertifikasi cloud tingkat profesional menguji apakah kandidat dapat memilih layanan dan trade-off yang tepat untuk skenario bisnis, bukan apakah ia hafal katalog produk. Pertanyaan biasanya memberi requirement, batasan biaya, latensi, kepatuhan, dan tim yang ada; jawaban yang benar bergantung pada kombinasi itu.

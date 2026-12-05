@@ -2,8 +2,6 @@
 {"dg-publish":true,"dg-path":"Bangkit.md","permalink":"/bangkit/","title":"Bangkit","hideInFiletree":true,"tags":["references","edukasi","job","Indonesia"],"noteIcon":"","dg-note-properties":{"title":"Bangkit","aliases":["Bangkit Academy","Bangkit Academy led by Google GoTo Traveloka","Bangkit 2024"],"categories":["Education","Career"],"type":"reference","tags":["references","edukasi","job","Indonesia"],"sources":["_raw/articles/kemdiktisaintek-bangkit-2024-batch-2-2026-12-05.md","_raw/articles/dicoding-bangkit-2024-batch-2-2026-12-05.md","_raw/articles/dicoding-bangkit-application-2026-12-05.md","_raw/articles/google-cloud-bangkit-2022-2026-12-05.md","_raw/articles/google-aad-retired-2026-12-05.md","_raw/articles/tensorflow-certificate-closed-2026-12-05.md","_raw/articles/google-cloud-ace-2026-12-05.md"],"created":"2026-12-05","updated":"2026-12-05","confidence":"medium","publish":true}}
 ---
 
-# Bangkit
-
 Bangkit Academy adalah program kesiapan karier gratis untuk mahasiswa Indonesia yang ingin masuk ke industri teknologi. Program ini merupakan bagian dari Kampus Merdeka jalur Studi Independen Bersertifikat, didukung Google bersama GoTo, Tokopedia, dan Traveloka, dengan Dicoding sebagai penyelenggara dan penyedia kurikulum sejak 2020. Peserta memilih satu dari tiga jalur: machine learning, mobile development (Android), atau cloud computing.
 
 Halaman ini merangkum apa yang diketahui dari sumber resmi pemerintah, Google, dan Dicoding. Angka dan bentuk program berasal dari cohort 2022 dan 2024, bukan jaminan untuk cohort berikutnya. Status program setelah 2024 dijelaskan terpisah karena tidak ada pengumuman cohort baru yang dapat diverifikasi.
