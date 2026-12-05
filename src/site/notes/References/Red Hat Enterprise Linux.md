@@ -8,7 +8,7 @@ Red Hat Enterprise Linux (RHEL) adalah distribusi Linux komersial dari Red Hat y
 
 RHEL 10 adalah rilis mayor terbaru. *Revision history* release notes mencatat RHEL 10.3 dirilis 1 Oktober 2026; halaman produk yang diambil pada 26 November 2026 masih menulis RHEL 10.2 dan 9.8 sebagai rilis terkini, jadi salinan halaman produk itu tertinggal dan tidak dipakai sebagai acuan versi. Rilis mayor menyediakan varian **Server** (fisik, virtual, cloud) dan **Workstations** (grafis dan komputasi ilmiah), dengan penekanan pada kesiapan AI, *image mode*, *confidential computing*, dan *post-quantum*.
 
-RHEL tersedia di AWS, Microsoft Azure, Google Cloud, IBM Cloud, dan Oracle Cloud Infrastructure, dengan citra khusus per penyedia. Arsitektur yang didukung RHEL 10.3: x86-64-v3, ARMv8.0-A, POWER10 atau lebih baru, serta IBM z15/LinuxONE III; kernelnya 6.12.0-264.7.1. Release notes juga menyebut dukungan sistem berbasis Arm AGI CPU dan rencana dukungan Intel Diamond Rapids pada Q2 2027.
+RHEL tersedia di AWS, [[References/Microsoft Azure\|Microsoft Azure]], Google Cloud, IBM Cloud, dan Oracle Cloud Infrastructure, dengan citra khusus per penyedia. Arsitektur yang didukung RHEL 10.3: x86-64-v3, ARMv8.0-A, POWER10 atau lebih baru, serta IBM z15/LinuxONE III; kernelnya 6.12.0-264.7.1. Release notes juga menyebut dukungan sistem berbasis Arm AGI CPU dan rencana dukungan Intel Diamond Rapids pada Q2 2027.
 
 ## Rilis 10.3: perubahan utama
 
