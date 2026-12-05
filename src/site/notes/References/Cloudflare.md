@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"dg-path":"Cloudflare.md","permalink":"/cloudflare/","title":"Cloudflare","hideInFiletree":true,"tags":["references","security","performance","network","ssl","devops","deployment","edge-functions"],"noteIcon":"","dg-note-properties":{"title":"Cloudflare","category":"references","tags":["references","security","performance","network","ssl","devops","deployment","edge-functions"],"sources":["_raw/articles/cloudflare-expanded.md"],"created":"2026-08-29","updated":"2026-08-29","confidence":"high"}}
+{"dg-publish":true,"dg-path":"Cloudflare.md","permalink":"/cloudflare/","title":"Cloudflare","hideInFiletree":true,"tags":["references","security","performance","network","ssl","devops","deployment","edge-functions"],"noteIcon":"","dg-note-properties":{"title":"Cloudflare","category":"references","categories":["Networking","Security"],"tags":["references","security","performance","network","ssl","devops","deployment","edge-functions"],"sources":["_raw/articles/cloudflare-expanded.md","_raw/articles/cloudflare-homepage-2026-12-05.md","_raw/articles/cloudflare-network-2026-12-05.md","_raw/articles/cloudflare-plans-2026-12-05.md"],"created":"2026-08-29","updated":"2026-12-05","confidence":"high"}}
 ---
 
 Cloudflare adalah platform jaringan dan cloud yang dapat bertindak sebagai penyedia [[References/DNS\|DNS]], reverse proxy ([[References/Proxy Server\|Proxy Server]]), [[Content Delivery Network\|CDN]], serta lapisan keamanan di depan website atau aplikasi. Dalam konfigurasi proxied, pengunjung terhubung ke jaringan Cloudflare lebih dahulu. Cloudflare kemudian menjawab dari cache, menerapkan aturan keamanan, menjalankan kode edge, atau meneruskan request ke origin server.
@@ -61,6 +61,12 @@ Cloudflare One mencakup layanan Zero Trust dan jaringan perusahaan seperti Acces
 
 Produk-produk ini memiliki model eksekusi, batas, harga, dan jaminan berbeda. Memakai DNS atau CDN Cloudflare tidak otomatis berarti aplikasi juga berjalan di Workers, memakai WAF lengkap, atau memperoleh semua fitur Zero Trust.
 
+## Posisi, skala, dan harga
+
+Beranda Cloudflare memposisikan platform sebagai satu jaringan untuk aplikasi, agen AI, dan pekerja, bukan sekadar CDN di depan origin. Klaimnya: keamanan, konektivitas, dan kode berjalan di 335+ kota, dalam 50 ms dari 95% populasi dunia, dan Cloudflare menyebut dirinya melayani 20% Internet serta 45% Fortune 500. Beranda juga menonjolkan agen AI, portal MCP, akses berbasis identitas, dan inferensi sebagai bagian dari jaringan yang sama.
+
+Model harga publik terdiri dari Free, Pro, Business, dan Contract. Halaman harga mencantumkan Pro 20 dolar AS per bulan bila dibayar tahunan atau 25 dolar AS per bulan bulanan, sedangkan Business 200 dolar AS per bulan tahunan atau 250 dolar AS per bulan bulanan. Beranda hanya menampilkan angka tahunan. Klaim "tanpa perencanaan kapasitas" dan "bayar hanya saat kode berjalan" adalah framing pemasaran; kuota request, CPU, dan durasi tetap berlaku pada Workers dan produk turunannya.
+
 ## Keandalan dan trade-off
 
 Reverse proxy mengurangi beban origin dan dapat menahan serangan, tetapi juga menambah lapisan konfigurasi. Kesalahan nameserver, record DNS, cache rule, redirect, WAF, atau mode TLS dapat membuat situs gagal walaupun origin sehat. Error `525` dan `526`, redirect loop, mixed content, cache usang, serta pemblokiran request sah termasuk masalah yang perlu dibedakan dari kegagalan origin.
@@ -96,3 +102,6 @@ Cloudflare tepat ketika situs membutuhkan DNS terkelola, distribusi konten, miti
 - [Cloudflare Pages](https://developers.cloudflare.com/pages/): deployment frontend, direct upload, integrasi Git, Pages Functions, dan rollback.
 - [Cloudflare R2](https://developers.cloudflare.com/r2/): object storage, skenario penggunaan, public bucket, dan integrasi Workers.
 - [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/): SASE, Zero Trust, Access, Tunnel, Secure Web Gateway, dan DLP.
+- [Cloudflare](https://cloudflare.com/): posisi platform untuk aplikasi, agen, dan pekerja; klaim 335+ kota, 50 ms, 20% Internet, 45% Fortune 500, serta harga tahunan Pro dan Business.
+- [Cloudflare Global Network](https://www.cloudflare.com/network/): rincian kota per region, 13.000+ interkoneksi, klaim sub-50 ms, dan "1 in 5 situs".
+- [Cloudflare Pricing](https://www.cloudflare.com/plans/): Free, Pro, Business, dan Contract; harga tahunan versus bulanan serta kuota Workers, R2, KV, dan produk lain.

@@ -1,0 +1,9 @@
+---
+{"dg-publish":true,"permalink":"/agentless-automation-trades-installed-agents-for-existing-os-access/","title":"Agentless automation trades installed agents for existing OS access","hideInFiletree":true,"tags":["devops","deployment","configuration"],"noteIcon":"","dg-note-properties":{"title":"Agentless automation trades installed agents for existing OS access","categories":["Software Systems"],"tags":["devops","deployment","configuration"],"created":"2026-12-05","updated":"2026-12-05"}}
+---
+
+Otomasi agentless terhubung ke host yang dikelola lewat akses yang sudah dimiliki host itu, biasanya [[References/SSH\|SSH]] di Linux dan WinRM atau PowerShell di Windows, bukan dengan memasang agen yang berjalan terus. [[References/Ansible\|Ansible]] adalah contoh utamanya: control node menyalin modul kecil, menjalankannya, lalu menghapusnya.
+
+Keuntungannya ada di biaya awal. Tidak ada paket agen yang harus dipasang, di-upgrade, dan dikelola sertifikatnya di setiap host, dan akun OS serta autentikasi terpusat yang sudah ada tetap dipakai. Ini berguna saat fleet heterogen atau pekerjaannya sesekali, karena alat bisa diadopsi host per host.
+
+Biayanya berpindah ke koneksi dan model push. Control node butuh jangkauan jaringan, kredensial valid, dan interpreter di target, yaitu Python untuk sebagian besar modul Linux. Satu control node punya batas fan-out, sehingga estate besar menambah controller atau mesh, bukan menghapus batasan desainnya. Agentless juga tidak memberi konvergensi lokal terus-menerus; drift diperbaiki saat run terjadi, bukan oleh daemon. Bandingkan dengan [[References/Provisioning\|Provisioning]], yang membedakan pembuatan resource dari menjaga resource pada state yang dideklarasikan, dan dengan [[References/Deployment\|Deployment]], yang menghadapi kebutuhan jangkauan dan kredensial yang sama saat rollout berbasis push.
